@@ -102,8 +102,7 @@ public class Client {
 
 录音机是典型的命令模式。录音机按键把客户端与录音机的操作细节分割开来。
 
-
-1.接收者角色，由录音机类扮演:
+1. 接收者角色，由录音机类扮演:
 ```
 public class AudioPlayer {
 
@@ -122,7 +121,7 @@ public class AudioPlayer {
 
 ```
 
-2.抽象命令角色类:
+2. 抽象命令角色类:
 ```
 public interface Command {
 
@@ -130,7 +129,9 @@ public interface Command {
 }
 ```
 
-3.具体命令角色类:
+3. 具体命令角色类:
+<br>
+播放命令：
 ```
 public class PlayCommand implements Command {
     private AudioPlayer audioPlayer;
@@ -146,6 +147,7 @@ public class PlayCommand implements Command {
 }
 ```
 
+倒带命令：
 ```
 public class RewindCommand implements Command {
     private AudioPlayer audioPlayer;
@@ -161,6 +163,7 @@ public class RewindCommand implements Command {
 }
 ```
 
+停止播放命令：
 ```
 public class StopCommand implements Command {
     private AudioPlayer audioPlayer;
@@ -176,7 +179,7 @@ public class StopCommand implements Command {
 }
 ```
 
-4.请求者角色，由键盘类扮演:
+4. 请求者角色，由键盘类扮演:
 ```
 public class Keypad {
     private Command playCommand;
@@ -212,7 +215,7 @@ public class Keypad {
 }
 ```
 
-5.客户端角色，由茱丽小女孩扮演:
+5. 客户端角色，由茱丽小女孩扮演:
 ```
 public class Julia {
 
