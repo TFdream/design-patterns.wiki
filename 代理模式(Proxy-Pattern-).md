@@ -3,7 +3,7 @@
 
 ## 2. 代码示例
 
-### 静态代理
+### 2.1 静态代理
 
 ```
 public class HelloServiceProxy implements HelloService {
@@ -44,7 +44,7 @@ public class StaticProxyDemo {
 }
 ```
 
-### Jdk动态代理
+### 2.2 Jdk动态代理
 使用Jdk动态代理技术生成代理(被代理类必须实现某个接口)
 ```
 public class JdkProxyDemo {
@@ -87,7 +87,7 @@ public class JdkProxyDemo {
 }
 ```
 
-### 使用CGLib生成代理实例
+### 2.3 使用CGLib生成代理实例
 
 ```
 public class CglibProxyDemo {
@@ -134,7 +134,7 @@ public class CglibProxyDemo {
 }
 ```
 
-### 使用Javassist生成代理实例
+### 2.4 使用Javassist生成代理实例
 
 ```
 nop
