@@ -8,8 +8,7 @@
 * Director：指挥者，统一Product组装过程(可省略)。
 * Product：产品，表示被建造者构建的复杂对象，包含多个部件。
 
-<br>
-![GitHub](http://images.cnblogs.com/cnblogs_com/feipeng/Pic11.jpg "Builder Pic")
+![GitHub](http://images.cnblogs.com/cnblogs_com/feipeng/Pic11.jpg)
 
 ## 3. 示例
 ### 1. IVR SDK示例
