@@ -130,7 +130,6 @@ public interface Command {
 ```
 
 3. 具体命令角色类:
-<br>
 播放命令：
 ```
 public class PlayCommand implements Command {
