@@ -1,14 +1,14 @@
 ## 1. 模式定义
-将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。
+> 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。
 
-<br>
 ## 2. 模式结构
-建造者模式包含如下角色：<br>
+建造者模式包含如下角色：
 * Builder：抽象建造者接口，定义创建一个Product对象所需的各个部件的操作。
 * ConcreteBuilder：具体的建造者实现，实现各个部件的创建，并负责组装Product对象的各个部件，同时还提供一个让用户获取组装完成后的产品对象的方法。
 * Director：指挥者，统一Product组装过程(可省略)。
 * Product：产品，表示被建造者构建的复杂对象，包含多个部件。
 
+<br>
 ![GitHub](http://images.cnblogs.com/cnblogs_com/feipeng/Pic11.jpg "Builder Pic")
 
 ## 3. 示例
@@ -400,7 +400,7 @@ public final class Request {
 Request.Builder类扮演Director与Builder双重角色。
 <br>
 
-## 5. Android源码中的Builder模式实现
+## 3. Android源码中的Builder模式实现
 在Android源码中，最常用到的Builder模式就是AlertDialog.Builder， 使用该Builder来构建复杂的AlertDialog对象。如下 :
 ```
     //显示基本的AlertDialog  
@@ -593,12 +593,13 @@ public void apply(AlertController dialog) {
 实际上就是把P中的参数挨个的设置到AlertController中，也就是AlertDialog中的mAlert对象。在这里，Builder同时扮演了上文中提到的builder、ConcreteBuilder、Director的角色，简化了Builder模式的设计。
 <br>
 
-## 优点
+## 优缺点
+### 1. 优点
 * 良好的封装性，使用建造者模式可以使客户端不必知道产品内部组成的细节。
 * 可以更加精细地控制产品的创建过程。将复杂产品的创建步骤分解在不同的方法中，使得创建过程更加清晰，也更方便使用程序来控制创建过程。
 * 客户端代码的可用性和可读性得到了大大提高，易于扩展，符合“开闭原则”。
 
-## 缺点
+### 2. 缺点
 * 使用Builder模式会增加代码量的，产生多余的Builder对象以及Director对象。
 * 对象的构建过程暴露。
 
