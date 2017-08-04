@@ -1,10 +1,10 @@
-## 1.模式定义
+## 1. 模式定义
 > 给某一个对象提供一个代理，并由代理对象控制对原对象的引用。
 
-## 2.代码示例
+## 2. 代码示例
 
-### 示例1
-静态代理类
+### 静态代理
+
 ```
 public class HelloServiceProxy implements HelloService {
     private HelloService target;
@@ -44,7 +44,7 @@ public class StaticProxyDemo {
 }
 ```
 
-### 示例2
+### Jdk动态代理
 使用Jdk动态代理技术生成代理(被代理类必须实现某个接口)
 ```
 public class JdkProxyDemo {
@@ -87,8 +87,8 @@ public class JdkProxyDemo {
 }
 ```
 
-### 示例3
-使用CGLib生成代理实例
+### 使用CGLib生成代理实例
+
 ```
 public class CglibProxyDemo {
 
@@ -134,8 +134,8 @@ public class CglibProxyDemo {
 }
 ```
 
-### 示例4
-使用Javassist生成代理实例
+### 使用Javassist生成代理实例
+
 ```
 nop
 ```
