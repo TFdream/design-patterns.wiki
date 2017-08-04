@@ -1,4 +1,3 @@
-# 建造者模式(Builder Pattern)
 ## 1. 模式定义
 将一个复杂对象的构建与它的表示分离，使得同样的构建过程可以创建不同的表示。
 
@@ -12,13 +11,211 @@
 
 ![GitHub](http://images.cnblogs.com/cnblogs_com/feipeng/Pic11.jpg "Builder Pic")
 
-## 3. 代码示例
-[示例1：电脑组装](../../design-patterns/src/main/java/com/ricky/designpattern/builder/ComputerBuildDemo.java)<br>
-[示例2：汽车组装](../../design-patterns/src/main/java/com/ricky/designpattern/builder/CarDemo.java)<br>
-[示例3：PersonBuilder](../../design-patterns/src/main/java/com/ricky/designpattern/builder/PersonBuilderDemo.java)<br>
-[示例4：IVR SDK示例](../../design-patterns/src/main/java/com/ricky/designpattern/builder/IvrEngineDemo.java)<br>
+## 3. 示例
+### 1. IVR SDK示例
+IvrEngineConfiguration.java
+```
+package com.mindflow.pattern.builder.ch4;
 
-## 4. OkHttp 源码中的Builder模式实现
+import java.io.File;
+
+/**
+ * IVR Engine Configuration
+ * @author Ricky Fung
+ */
+public class IvrEngineConfiguration {
+	private final Context context;
+	private final String apiKey;
+	private final String secretKey;
+	private final File ivrFileDir;
+	private final int checkUpdateInterval;	//检查更新频率，单位小时
+	private final NetworkType checkUpdateNetworkType; //网络类型：2G/3G/4G/Wifi
+	
+	private IvrEngineConfiguration(Builder builder) {
+		this.context = builder.context;
+		this.apiKey = builder.apiKey;
+		this.secretKey = builder.secretKey;
+		this.ivrFileDir = builder.ivrFileDir;
+		this.checkUpdateInterval = builder.checkUpdateInterval;
+		this.checkUpdateNetworkType = builder.checkUpdateNetworkType;
+	}
+	
+	public Context getContext() {
+		return context;
+	}
+
+	public String getApiKey() {
+		return apiKey;
+	}
+
+	public String getSecretKey() {
+		return secretKey;
+	}
+
+	public File getIvrFileDir() {
+		return ivrFileDir;
+	}
+
+	public int getCheckUpdateInterval() {
+		return checkUpdateInterval;
+	}
+
+	public NetworkType getCheckUpdateNetworkType() {
+		return checkUpdateNetworkType;
+	}
+
+	public static class Builder {
+		private Context context;
+		private String apiKey;
+		private String secretKey;
+		private File ivrFileDir;
+		private int checkUpdateInterval;
+		private NetworkType checkUpdateNetworkType;
+		
+		public Builder(Context context){
+			this.context = context.getApplicationContext();
+		}		
+
+		public Builder apiKey(String apiKey) {
+			this.apiKey = apiKey;
+			return this;
+		}
+
+		public Builder secretKey(String secretKey) {
+			this.secretKey = secretKey;
+			return this;
+		}
+		
+		public Builder ivrFileDir(File ivrFileDir) {
+			this.ivrFileDir = ivrFileDir;
+			return this;
+		}
+		
+		public Builder checkUpdateInterval(int checkUpdateInterval) {
+			this.checkUpdateInterval = checkUpdateInterval;
+			return this;
+		}
+		
+		public Builder checkUpdateNetworkType(NetworkType checkUpdateNetworkType) {
+			this.checkUpdateNetworkType = checkUpdateNetworkType;
+			return this;
+		}
+
+		public IvrEngineConfiguration create() {
+			initEmptyFieldsWithDefaultValues();			
+			return new IvrEngineConfiguration(this);
+		}
+
+		private void initEmptyFieldsWithDefaultValues() {
+			if(ivrFileDir==null){
+				ivrFileDir = new File("/ivr/");
+			}
+			if(checkUpdateInterval<1){
+				checkUpdateInterval = 24;
+			}
+			if(checkUpdateNetworkType==null){
+				checkUpdateNetworkType = NetworkType.ALL;
+			}
+		}
+		
+	}
+}
+```
+
+IvrEngine.java
+```
+package com.mindflow.pattern.builder.ch4;
+
+/**
+ * IVR Engine
+ * @author Ricky Feng
+ */
+public class IvrEngine {
+	
+	private volatile static IvrEngine instance;
+	
+	private IvrEngineConfiguration configuration;
+	
+	private IvrEngine() {
+		
+	}
+
+	public static IvrEngine getInstance() {
+		if(instance==null){
+			synchronized (IvrEngine.class) {
+				if(instance==null){
+					instance = new IvrEngine();
+				}
+			}
+		}
+		return instance;
+	}
+	
+	/** init IvrEngine **/
+	public synchronized void init(IvrEngineConfiguration configuration) {
+		
+		if (configuration == null) {
+			throw new IllegalArgumentException("IvrEngine configuration can not be initialized with null!");
+		}
+		
+		if (this.configuration == null) {
+			System.out.println("IvrEngine init.");
+			doIvrInit(configuration);
+			this.configuration = configuration;			
+		}else{
+			System.out.println("IvrEngine has already been initialized before!");
+		}		
+	}
+	
+	public String getIvrMenu(String phone){
+		
+		return phone;
+	}
+
+	public boolean isInited() {
+		return configuration != null;
+	}
+	
+	public void destroy() {
+		if(configuration!=null){
+			System.out.println("IvrEngine destroy.");
+		}
+		configuration = null;	
+	}
+
+	private void doIvrInit(IvrEngineConfiguration configuration) {
+		//TODO
+		System.out.println("init configuration:"+configuration);
+	}
+}
+```
+
+客户端调用：
+```
+package com.mindflow.pattern.builder.ch4;
+
+public class IvrEngineDemo {
+
+	public static void main(String[] args) {
+
+		IvrEngineConfiguration configuration = new IvrEngineConfiguration.Builder(new Context())
+				.apiKey("abc")
+				.secretKey("123")
+				.create();
+		
+		IvrEngine ivrEngine = IvrEngine.getInstance();
+		
+		//初始化
+		ivrEngine.init(configuration);
+		
+		//获取10086语音菜单
+		ivrEngine.getIvrMenu("10086");
+	}
+}
+```
+
+
+### 2. OkHttp 源码中的Builder模式实现
 在[Square OkHttp](https://github.com/square/okhttp) 中，经常用到的Builder模式就是[Request.Builder](https://github.com/square/okhttp/blob/parent-3.4.0/okhttp/src/main/java/okhttp3/Request.java)，通过它来构造Request请求对象，如下：
 ```
 OkHttpClient client = new OkHttpClient();
